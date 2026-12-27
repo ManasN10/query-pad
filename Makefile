@@ -38,4 +38,17 @@ crash-test: ## Kill the server while people type, 50 times
 attack: ## Try every attack on the query sandbox
 	node tests/attack/main.ts --out docs/results/attack.json
 
-.PHONY: help setup build verify converge crash-test attack
+load: ## Latency test: make load USERS=50, or 2, 10 and 50 without USERS
+	node tests/load/main.ts $(USERS) $(if $(filter 3,$(words $(USERS))),--out docs/results/load.json)
+
+demo: build ## Start everything and open two windows
+	docker compose up -d --wait
+	node --env-file=.env scripts/demo.ts
+
+release-check: ## Test a fresh clone, the README numbers and note, and scan for secrets
+	node scripts/release-check.ts
+
+clean-data: ## List downloaded and rebuilt data, then delete it. Asks first
+	node scripts/clean-data.ts
+
+.PHONY: help setup build verify converge crash-test attack load demo release-check clean-data
