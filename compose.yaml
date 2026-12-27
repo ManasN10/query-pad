@@ -1,0 +1,26 @@
+name: query-pad
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: pad
+      POSTGRES_PASSWORD: pad
+      POSTGRES_DB: pad
+    ports: ['127.0.0.1:${POSTGRES_PORT:-22310}:5432']
+    volumes: [pg:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD, pg_isready, -U, pad]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+  redis:
+    image: redis:8-alpine
+    command: [redis-server, --save, '', --appendonly, 'no']
+    ports: ['127.0.0.1:${REDIS_PORT:-22311}:6379']
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+volumes:
+  pg:

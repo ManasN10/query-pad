@@ -1,0 +1,14 @@
+{
+  "name": "@query-pad/runner",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/worker.ts"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.2",
+    "pg": "^8.23.1",
+    "zod": "~4.6.7"
+  }
+}
