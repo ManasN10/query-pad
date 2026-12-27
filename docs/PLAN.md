@@ -13,7 +13,7 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 
 ## M0 Two browsers
 
-- [ ] Two windows typing in the same word at the same moment agree 100 times out of 100 (`e2e/same-word.spec.ts`)
+- [x] Two windows typing in the same word at the same moment agree 100 times out of 100 (`e2e/same-word.spec.ts`)
 
 ## M1 Durable
 
@@ -24,8 +24,8 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 
 ## M2 Notebook
 
-- [ ] Editor, cells, live cursors
-- [ ] IndexedDB outbox, offline edits merge on reconnect
+- [x] Editor, cells, live cursors
+- [x] IndexedDB outbox, offline edits merge on reconnect
 
 ## M3 Queries
 
