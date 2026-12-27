@@ -10,6 +10,7 @@ setup: .env ## Install packages, the test browser and the containers
 	corepack pnpm --version >/dev/null 2>&1 || npm install -g pnpm@12.31.0
 	pnpm install --frozen-lockfile
 	@[ -n "$$CHROME_PATH" ] || pnpm exec playwright install chromium
+	docker pull -q node:26-slim
 	docker compose up -d --wait
 
 .env:
@@ -25,6 +26,7 @@ verify: build ## Every fast check: format, lint, types, unit, 5 merge seeds, att
 	pnpm types
 	pnpm test
 	node tests/converge/main.ts --seeds 5
+	node tests/attack/main.ts
 	pnpm exec playwright test
 
 converge: ## Merge test: make converge SEEDS=100
@@ -33,4 +35,7 @@ converge: ## Merge test: make converge SEEDS=100
 crash-test: ## Kill the server while people type, 50 times
 	node tests/crash/main.ts --kills $(KILLS) --out docs/results/crash.json
 
-.PHONY: help setup build verify converge crash-test
+attack: ## Try every attack on the query sandbox
+	node tests/attack/main.ts --out docs/results/attack.json
+
+.PHONY: help setup build verify converge crash-test attack

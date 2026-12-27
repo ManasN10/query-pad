@@ -29,11 +29,11 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 
 ## M3 Queries
 
-- [ ] Bundled datasets
-- [ ] Attack list, then the sandbox
-- [ ] Queue worker, results, 24-hour cleanup
-- [ ] Uploads
-- [ ] Stale marks
+- [x] Bundled datasets
+- [x] Attack list, then the sandbox
+- [x] Queue worker, results, 24-hour cleanup
+- [x] Uploads
+- [x] Stale marks
 
 ## M4 Accounts
 
