@@ -31,3 +31,13 @@ Real failures found while building, and the test that now catches each one.
 **Now.** A small test fails one save, then makes sure nothing behind it was stored.
 
 **Test:** `tests/unit/outages.test.ts`, "edits queued behind a failed save are not saved without it".
+
+## 4. Setup skipped a tool the owner's Mac didn't have
+
+**What happened.** The first try on a Mac stopped with "pnpm: No such file or directory".
+
+**Why.** Setup looked for pnpm through Corepack, not for the `pnpm` command the later steps call. The cloud machine and CI already had that command, so the release check never noticed.
+
+**Now.** Setup looks for the command itself, and checks the Node version and Docker first. Running `make demo` before setup says so.
+
+**Test:** `make setup` on a path without pnpm, run by hand.

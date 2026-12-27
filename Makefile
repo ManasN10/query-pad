@@ -7,7 +7,9 @@ help: ## List the commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
 
 setup: .env ## Install packages, the test browser and the containers
-	corepack pnpm --version >/dev/null 2>&1 || npm install -g pnpm@12.31.0
+	@node -e "if (parseInt(process.versions.node) < 26) { console.error('Node 26 or newer is needed. This is ' + process.version); process.exit(1) }"
+	@docker info >/dev/null 2>&1 || { echo "Docker isn't running. Open Docker Desktop, then run this again."; exit 1; }
+	@command -v pnpm >/dev/null 2>&1 || npm install -g pnpm@12.31.0
 	pnpm install --frozen-lockfile
 	@[ -n "$$CHROME_PATH" ] || pnpm exec playwright install chromium
 	docker pull -q node:26-slim
@@ -18,6 +20,7 @@ setup: .env ## Install packages, the test browser and the containers
 	@echo "Created .env with a new SESSION_SECRET"
 
 build:
+	@[ -d node_modules ] && command -v pnpm >/dev/null 2>&1 || { echo "Run make setup first."; exit 1; }
 	pnpm build
 
 verify: build ## Every fast check: format, lint, types, unit, 5 merge seeds, attacks, browsers
