@@ -32,12 +32,22 @@ Real failures found while building, and the test that now catches each one.
 
 **Test:** `tests/unit/outages.test.ts`, "edits queued behind a failed save are not saved without it".
 
-## 4. Setup skipped a tool the owner's Mac didn't have
+## 4. Setup failed on the owner's Mac
 
-**What happened.** The first try on a Mac stopped with "pnpm: No such file or directory".
+**What happened.** The first try on a Mac stopped with "pnpm: No such file or directory". Installing pnpm by hand didn't help.
 
-**Why.** Setup looked for pnpm through Corepack, not for the `pnpm` command the later steps call. The cloud machine and CI already had that command, so the release check never noticed.
+**Why.** The Makefile called a `pnpm` command, and npm had installed it in a folder that wasn't on the PATH. The cloud machine and CI already had the command, so the release check never noticed. The Mac also had Node 24, not 26.
 
-**Now.** Setup looks for the command itself, and checks the Node version and Docker first. Running `make demo` before setup says so.
+**Now.** The Makefile runs pnpm through `npx` when the command is missing. Node 24 works too, and setup checks Node and Docker first.
 
-**Test:** `make setup` on a path without pnpm, run by hand.
+**Test:** `make setup` and `make verify` with Node 24 and no pnpm on the path, run by hand.
+
+## 5. Losing the database at the wrong moment ended the server
+
+**What happened.** While checking Node 24, a test run reported an error nobody handled: "Connection terminated".
+
+**Why.** If the connection dropped after connecting but before listening for finished queries, the error had no handler. Node ends a process for that.
+
+**Now.** The server waits a second and connects again.
+
+**Test:** `tests/unit/startup.test.ts`, which failed before the fix.

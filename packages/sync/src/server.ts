@@ -82,7 +82,11 @@ function listenForRuns(connectionString: string, hub: Hub) {
       const [docId, runId] = (payload ?? '').split(' ');
       if (docId && runId) void hub.runChanged(docId, runId).catch(() => {});
     });
-    await next.connect().then(() => next.query('LISTEN run_changed'), retry);
+    // Losing the connection here, between connecting and listening, must not end the server.
+    await next
+      .connect()
+      .then(() => next.query('LISTEN run_changed'))
+      .catch(retry);
   };
   void connect();
   return async () => {
