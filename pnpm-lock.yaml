@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@duckdb/node-api':
+        specifier: 2.0.1-r.2
+        version: 2.0.1-r.2
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
@@ -302,6 +305,9 @@ importers:
 
   packages/web:
     dependencies:
+      '@codemirror/autocomplete':
+        specifier: ^6.20.4
+        version: 6.20.4
       '@codemirror/commands':
         specifier: ^6.11.2
         version: 6.11.2
@@ -320,6 +326,9 @@ importers:
       '@codemirror/view':
         specifier: ^6.44.5
         version: 6.44.5
+      '@lezer/highlight':
+        specifier: ^1.2.5
+        version: 1.2.5
       '@query-pad/shared':
         specifier: workspace:*
         version: link:../shared

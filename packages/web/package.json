@@ -7,12 +7,14 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-markdown": "^6.5.3",
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/language": "^6.13.1",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
     "@query-pad/shared": "workspace:*",
     "codemirror": "^6.0.2",
     "markdown-it": "^15.2.1",

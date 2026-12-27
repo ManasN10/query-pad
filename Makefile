@@ -1,0 +1,36 @@
+.DEFAULT_GOAL := help
+SEEDS ?= 100
+KILLS ?= 50
+USERS ?= 2 10 50
+
+help: ## List the commands
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
+
+setup: .env ## Install packages, the test browser and the containers
+	corepack pnpm --version >/dev/null 2>&1 || npm install -g pnpm@12.31.0
+	pnpm install --frozen-lockfile
+	@[ -n "$$CHROME_PATH" ] || pnpm exec playwright install chromium
+	docker compose up -d --wait
+
+.env:
+	@node -e "const f=require('fs');f.writeFileSync('.env',f.readFileSync('.env.example','utf8').replace('SESSION_SECRET=','SESSION_SECRET='+require('crypto').randomBytes(32).toString('hex')))"
+	@echo "Created .env with a new SESSION_SECRET"
+
+build:
+	pnpm build
+
+verify: build ## Every fast check: format, lint, types, unit, 5 merge seeds, attacks, browsers
+	pnpm format:check
+	pnpm lint
+	pnpm types
+	pnpm test
+	node tests/converge/main.ts --seeds 5
+	pnpm exec playwright test
+
+converge: ## Merge test: make converge SEEDS=100
+	node tests/converge/main.ts --seeds $(SEEDS) --out docs/results/converge.json
+
+crash-test: ## Kill the server while people type, 50 times
+	node tests/crash/main.ts --kills $(KILLS) --out docs/results/crash.json
+
+.PHONY: help setup build verify converge crash-test
