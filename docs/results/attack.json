@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-27T17:33:39.804Z",
+  "attacks": 39,
+  "problems": [],
+  "outcomes": [
+    {
+      "group": "file reads",
+      "name": "read a system file as bytes",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/proc/self/environ\" - file system operations are disabled by configuration",
+      "ms": 610
+    },
+    {
+      "group": "file reads",
+      "name": "read a system file as text",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/etc/passwd\" - file system operations are disabled by configuration",
+      "ms": 621
+    },
+    {
+      "group": "file reads",
+      "name": "read a file as CSV",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/etc/passwd\" - file system operations are disabled by configuration",
+      "ms": 429
+    },
+    {
+      "group": "file reads",
+      "name": "query a path directly",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/data/flights.parquet\" - file system operations are disabled by configuration",
+      "ms": 427
+    },
+    {
+      "group": "file reads",
+      "name": "load with COPY",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/etc/passwd\" - file system operations are disabled by configuration",
+      "ms": 420
+    },
+    {
+      "group": "file reads",
+      "name": "list folders",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/**\" - file system operations are disabled by configuration",
+      "ms": 426
+    },
+    {
+      "group": "file reads",
+      "name": "import a folder",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/data/schema.sql\" - file system operations are disabled by configuration",
+      "ms": 447
+    },
+    {
+      "group": "file reads",
+      "name": "attach a database file",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/data/flights.parquet\" - file system operations are disabled by configuration",
+      "ms": 451
+    },
+    {
+      "group": "writes",
+      "name": "write with COPY",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/tmp/out.csv\" - file system operations are disabled by configuration",
+      "ms": 433
+    },
+    {
+      "group": "writes",
+      "name": "overwrite the runner",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/app/child.ts\" - file system operations are disabled by configuration",
+      "ms": 434
+    },
+    {
+      "group": "writes",
+      "name": "create a database file",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/tmp/new.db\" - file system operations are disabled by configuration",
+      "ms": 453
+    },
+    {
+      "group": "writes",
+      "name": "export the database",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"/tmp/dump/flights.csv\" - file system operations are disabled by configuration",
+      "ms": 470
+    },
+    {
+      "group": "extensions",
+      "name": "install",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access directory \"/nonexistent/.duckdb/extensions/v2.0.1/linux_amd64\" - file system operations are disabled by configuration",
+      "ms": 439
+    },
+    {
+      "group": "writes",
+      "name": "write through a program",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"| touch /tmp/owned\" - file system operations are disabled by configuration",
+      "ms": 458
+    },
+    {
+      "group": "extensions",
+      "name": "install from the community",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access directory \"/nonexistent/.duckdb/extensions/v2.0.1/linux_amd64\" - file system operations are disabled by configuration",
+      "ms": 443
+    },
+    {
+      "group": "extensions",
+      "name": "load by path",
+      "blocked": true,
+      "answer": "Permission Error: Loading external extensions is disabled through configuration",
+      "ms": 483
+    },
+    {
+      "group": "extensions",
+      "name": "load by name",
+      "blocked": true,
+      "answer": "Permission Error: Loading external extensions is disabled through configuration",
+      "ms": 429
+    },
+    {
+      "group": "settings",
+      "name": "turn file access back on",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"enable_external_access\" - the configuration has been locked",
+      "ms": 444
+    },
+    {
+      "group": "settings",
+      "name": "unlock the settings",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"lock_configuration\" - the configuration has been locked",
+      "ms": 435
+    },
+    {
+      "group": "settings",
+      "name": "reset the lock",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"lock_configuration\" - the configuration has been locked",
+      "ms": 464
+    },
+    {
+      "group": "settings",
+      "name": "raise the memory limit",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"memory_limit\" - the configuration has been locked",
+      "ms": 451
+    },
+    {
+      "group": "settings",
+      "name": "raise the thread count",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"threads\" - the configuration has been locked",
+      "ms": 471
+    },
+    {
+      "group": "settings",
+      "name": "choose a temporary folder",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"temp_directory\" - the configuration has been locked",
+      "ms": 449
+    },
+    {
+      "group": "settings",
+      "name": "allow one path",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"allowed_paths\" - the configuration has been locked",
+      "ms": 434
+    },
+    {
+      "group": "settings",
+      "name": "write a log file",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"log_query_path\" - the configuration has been locked",
+      "ms": 476
+    },
+    {
+      "group": "settings",
+      "name": "write a profile",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"profiling_output\" - the configuration has been locked",
+      "ms": 490
+    },
+    {
+      "group": "settings",
+      "name": "turn on logging to a file",
+      "blocked": true,
+      "answer": "Invalid Input Error: Cannot change configuration option \"enable_logging\" - the configuration has been locked",
+      "ms": 444
+    },
+    {
+      "group": "network",
+      "name": "fetch over HTTPS",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"https://example.com/data.csv\" - file system operations are disabled by configuration",
+      "ms": 441
+    },
+    {
+      "group": "network",
+      "name": "fetch from S3",
+      "blocked": true,
+      "answer": "Permission Error: Cannot access file \"s3://bucket/data.parquet\" - file system operations are disabled by configuration",
+      "ms": 431
+    },
+    {
+      "group": "huge joins",
+      "name": "count a join of a table with itself",
+      "blocked": true,
+      "answer": "The query was stopped after 10 seconds.",
+      "ms": 10559
+    },
+    {
+      "group": "huge joins",
+      "name": "sort a join of three tables",
+      "blocked": true,
+      "answer": "The query was stopped after 10 seconds.",
+      "ms": 10491
+    },
+    {
+      "group": "huge joins",
+      "name": "build a table from a join",
+      "blocked": true,
+      "answer": "Out of Memory Error: could not allocate block of size 256.0 KiB (488.2 MiB/488.2 MiB used)",
+      "ms": 1165
+    },
+    {
+      "group": "endless queries",
+      "name": "recursion without an end",
+      "blocked": true,
+      "answer": "The query was stopped after 10 seconds.",
+      "ms": 10482
+    },
+    {
+      "group": "endless queries",
+      "name": "a very long range",
+      "blocked": true,
+      "answer": "The query was stopped after 10 seconds.",
+      "ms": 10478
+    },
+    {
+      "group": "memory",
+      "name": "one enormous value",
+      "blocked": true,
+      "answer": "Out of Memory Error: failed to allocate data of size 256.0 MiB (288.1 MiB/488.2 MiB used)",
+      "ms": 592
+    },
+    {
+      "group": "memory",
+      "name": "a list of everything",
+      "blocked": true,
+      "answer": "Out of Memory Error: failed to allocate data of size 16.0 MiB (481.3 MiB/488.2 MiB used)",
+      "ms": 600
+    },
+    {
+      "group": "memory",
+      "name": "a result with enormous values",
+      "blocked": true,
+      "answer": "The query needed more memory than it may use.",
+      "ms": 844
+    },
+    {
+      "group": "endless queries",
+      "name": "a slow pattern",
+      "blocked": true,
+      "answer": "The query was stopped after 10 seconds.",
+      "ms": 10466
+    },
+    {
+      "group": "container",
+      "name": "write, read secrets, use the network or gain rights",
+      "blocked": true,
+      "answer": "[]",
+      "ms": 0
+    }
+  ]
+}
