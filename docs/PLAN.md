@@ -20,7 +20,7 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 - [x] Save, confirm, then broadcast
 - [x] Snapshots that are read back and compared
 - [x] Convergence test and crash test, small runs
-- [ ] Full runs: 100 seeds, 50 kills
+- [x] Full runs: 100 seeds, 50 kills
 
 ## M2 Notebook
 
@@ -37,14 +37,17 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 
 ## M4 Accounts
 
-- [ ] Development sign-in, GitHub sign-in against a fixture
-- [ ] Share links, role checks on the socket, removal while connected
+- [x] Development sign-in, GitHub sign-in against a fixture
+- [x] Share links, role checks on the socket, removal while connected
 
 ## M5 Scale
 
-- [ ] Two-browser test on two servers in CI
-- [ ] Latency at 2, 10 and 50 users
+- [x] Two-browser test on two servers in CI
+- [x] Latency at 2, 10 and 50 users
 
 ## M6 Publish
 
-- [ ] README, `make release-check`, tag `v1.0.0` after the owner confirms the README note
+- [x] README
+- [x] `make release-check` (passed on cbd5340)
+- [ ] Owner tries it with a friend and confirms the README note
+- [ ] Tag `v1.0.0`

@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import type { FaultPoint } from './room.ts';
 
 export interface Config {
   port: number;
@@ -13,7 +14,7 @@ export interface Config {
   dataDir: string;
   webDir: string;
   /** Used only by the crash tests: kill this process at an exact point in the save path. */
-  crashAt: { point: 'after-save' | 'after-ack'; batch: number } | null;
+  crashAt: { point: FaultPoint; batch: number } | null;
 }
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -28,7 +29,7 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
   if (sessionSecret.length < 32) {
     throw new Error('SESSION_SECRET must have at least 32 characters. Run `make setup` to create one.');
   }
-  const crash = production ? null : /^(after-save|after-ack):(\d+)$/.exec(env.CRASH_AT ?? '');
+  const crash = production ? null : /^(before-save|after-save|after-ack):(\d+)$/.exec(env.CRASH_AT ?? '');
   return {
     port: Number(env.PORT || 22301),
     host: env.HOST || '127.0.0.1',
@@ -49,6 +50,6 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
     publicUrl: env.PUBLIC_URL || null,
     dataDir: resolve(env.DATA_DIR || resolve(root, 'var')),
     webDir: resolve(root, 'packages/web/dist'),
-    crashAt: crash ? { point: crash[1] as 'after-save' | 'after-ack', batch: Number(crash[2]) } : null,
+    crashAt: crash ? { point: crash[1] as FaultPoint, batch: Number(crash[2]) } : null,
   };
 }

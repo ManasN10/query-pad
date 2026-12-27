@@ -9,8 +9,8 @@ import { cellSource, cellsOf } from '@query-pad/shared';
 import { connect, notebook, random, testEnvironment, until } from '../support/setup.ts';
 
 /**
- * Kills a real server process while three people type. A third of the kills land between saving
- * and confirming, a third between confirming and broadcasting, and a third at a random moment.
+ * Kills a real server process while three people type. Kills take turns: just before an edit is
+ * saved, between saving and confirming, between confirming and broadcasting, and at a random moment.
  * Every edit carries its own mark, so a confirmed edit that went missing is easy to find.
  */
 const { values } = parseArgs({
@@ -70,10 +70,10 @@ const people = ['a', 'b', 'c'].map((letter) => {
 await until(() => people.every(({ client }) => client.online), 'everyone to connect');
 
 const typing = setInterval(() => people.forEach((one) => rng.chance(0.7) && one.type()), 5);
-const points = { 'after-save': 0, 'after-ack': 0, random: 0 };
+const points = { 'before-save': 0, 'after-save': 0, 'after-ack': 0, random: 0 };
 let missing = 0;
 for (let kill = 0; kill < kills; kill++) {
-  const point = (['after-save', 'after-ack', 'random'] as const)[kill % 3]!;
+  const point = (['before-save', 'after-save', 'after-ack', 'random'] as const)[kill % 4]!;
   points[point]++;
   // Replace the server by one that dies at the chosen point.
   const gone = new Promise((done) => server.once('exit', done));
@@ -98,7 +98,10 @@ for (let kill = 0; kill < kills; kill++) {
   const text = cellSource(cellsOf(fresh.doc).get(0)).toString();
   const lost = before.filter((mark) => !text.includes(mark));
   missing += lost.length;
-  if (lost.length) console.error(`kill ${kill + 1} (${point}): lost ${lost.join(' ')}`);
+  if (lost.length)
+    console.error(
+      `kill ${kill + 1} (${point}): lost ${lost.length}, starting with ${lost.slice(0, 5).join(' ')}`,
+    );
   else console.log(`kill ${kill + 1} (${point}): all ${before.length} confirmed edits are there`);
   fresh.destroy();
 }

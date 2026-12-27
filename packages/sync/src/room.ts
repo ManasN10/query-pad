@@ -26,11 +26,14 @@ export interface Connection {
   close(code: number, reason: string): void;
 }
 
+/** The places in the save path where a crash could hurt. */
+export type FaultPoint = 'before-save' | 'after-save' | 'after-ack';
+
 export interface RoomHooks {
   /** Called after updates are saved, so other servers can fetch them. */
   saved(docId: string, seq: number): void;
   /** Crash tests stop the process here. */
-  faultPoint?(point: 'after-save' | 'after-ack'): void;
+  faultPoint?(point: FaultPoint): void;
 }
 
 type Edit = { kind: 'edit'; connection: Connection; clientSeq: number; update: Uint8Array };
@@ -195,6 +198,7 @@ export class Room {
 
   async #saveEdits(batch: Edit[]) {
     let results;
+    this.#hooks.faultPoint?.('before-save');
     try {
       results = await this.#store.append(
         this.docId,
