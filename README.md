@@ -22,7 +22,7 @@ flowchart LR
 
 ## Run it
 
-You need Node 26 and Docker.
+You need Node 24 or newer and Docker.
 
 ```sh
 make setup
