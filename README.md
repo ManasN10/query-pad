@@ -79,4 +79,4 @@ Charts from a result, a history of earlier versions, and comments on a line. [SP
 
 ## AI assistance
 
-AI coding tools did most of the typing here: the editor, sync server, query sandbox and tests were generated with Claude (Anthropic) via Claude Code, working from the spec in this repo.
+Built with help from Claude (Anthropic) via Claude Code; I reviewed, tested and verified the code and results.

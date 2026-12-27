@@ -49,5 +49,6 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 
 - [x] README
 - [x] `make release-check` (passed on cbd5340)
-- [ ] Owner tries it with a friend and confirms the README note
+- [x] Owner gave the README note's wording
+- [ ] Owner tries it with a friend
 - [ ] Tag `v1.0.0`
