@@ -96,7 +96,9 @@ These are estimates made before building. They leave out pauses for usage limits
 
 ## 9. Decisions open to the owner
 
-- **Sign-in.** Default: GitHub sign-in for owners, and share links for guests. Needs an OAuth app at M4. Until then, a test sign-in works in development only.
+None are open. Settled:
+
+- **Sign-in.** Owners sign in with GitHub, and guests use share links. GitHub sign-in needs an OAuth app. Without one, a test sign-in works in development only.
 
 ## 10. Later versions
 

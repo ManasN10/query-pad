@@ -48,7 +48,8 @@ Times are UTC. Estimates come from `SPEC.md` section 6. To resume, continue at t
 ## M6 Publish
 
 - [x] README
-- [x] `make release-check` (passed on cbd5340)
+- [x] `make release-check` (passed again before the tag)
 - [x] Owner gave the README note's wording
-- [ ] Owner tries it with a friend
-- [ ] Tag `v1.0.0`
+- [x] Owner reviewed it (December 28)
+- [x] Tag `v1.0.0`
+- [ ] Live check of GitHub sign-in, once an OAuth app exists
